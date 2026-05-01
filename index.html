@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Ana</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #0f172a, #020617);
+      color: #e2e8f0;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container { padding: 80px 20px; }
+
+    .btn {
+      margin-top: 30px;
+      padding: 12px 25px;
+      border: 1px solid #64748b;
+      border-radius: 25px;
+      background: transparent;
+      color: #cbd5f5;
+      cursor: pointer;
+    }
+
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #020617;
+      border: 1px solid #334155;
+      padding: 30px;
+      border-radius: 15px;
+      display: none;
+      width: 80%;
+      max-width: 300px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      animation: fadeIn 0.5s ease;
+    }
+
+    .popup button { margin: 10px; }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform: translate(-50%, -60%);} 
+      to {opacity:1; transform: translate(-50%, -50%);} 
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="container">
+  <h1>Hai Ana</h1>
+  <p>Gue ada sesuatu yang pengen gue bilang...</p>
+  <button class="btn" onclick="openPopup()">lanjut</button>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+  <p>
+    Gue gak mau maksa...
+    tapi gue pengen kenal lo lebih deket.
+  </p>
+  <button class="btn" onclick="yes()">boleh</button>
+  <button class="btn" id="noBtn" onmouseover="moveButton()">nggak dulu</button>
+</div>
+
+<script>
+function openPopup(){
+  document.getElementById('popup').style.display = 'block';
+}
+
+function yes(){
+  document.getElementById('popup').innerHTML = "<p>nice... kita mulai pelan-pelan ya 🙂</p>";
+}
+
+function moveButton(){
+  const btn = document.getElementById('noBtn');
+  btn.style.position = 'absolute';
+  btn.style.top = Math.random()*200 + 'px';
+  btn.style.left = Math.random()*200 + 'px';
+}
+
+// STAR EFFECT
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+for(let i=0;i<100;i++){
+  stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5});
+}
+
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "white";
+  stars.forEach(s=>{
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fill();
+  });
+}
+
+function animate(){
+  drawStars();
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
